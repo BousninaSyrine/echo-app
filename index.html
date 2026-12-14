@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>ECHO – Application</title>
+<meta name="claude:search" content="Application ECHO : transforme le récit d’un savoir-faire traditionnel (cuisine, artisanat, agriculture) en guide structuré par trois agents IA, avec validation humaine, archive, recherche par questions, mode pas à pas et lecture à voix haute. Quatre thèmes, taille du texte réglable, français et arabe. Identité tunisienne bleu et or.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#fdfcf8;--panel:#fff;--ink:#10233f;--mut:#4c5d78;--line:#d4dded;--pri:#123f7a;--on:#fff;--acc:#c9962f;--soft:#e8eff8;--warn:#b5392a;--ok:#1f7a4d;--fs:17;
+--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg fill='none' stroke='%23123f7a' stroke-opacity='.08' stroke-width='1.2'%3E%3Cpath d='M10 10h40v40H10zM30 1.7L58.3 30 30 58.3 1.7 30z'/%3E%3Ccircle cx='30' cy='30' r='6'/%3E%3C/g%3E%3C/svg%3E");
+--ser:"Amiri","Noto Naskh Arabic",Georgia,serif;--sans:"Cairo",system-ui,-apple-system,"Segoe UI",sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-t=nuit]{--bg:#0b1b33;--panel:#12294a;--ink:#eaf0fa;--mut:#a8b7d0;--line:#27406a;--pri:#9cc0f0;--on:#0b1b33;--acc:#e0b04a;--soft:#0f2441;--warn:#ef9a88;--ok:#6fd6a2;--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.05' stroke-width='1.2'%3E%3Cpath d='M10 10h40v40H10zM30 1.7L58.3 30 30 58.3 1.7 30z'/%3E%3Ccircle cx='30' cy='30' r='6'/%3E%3C/g%3E%3C/svg%3E")}
+:root[data-t=olive]{--bg:#f6f7ee;--ink:#23301a;--mut:#55633f;--line:#d3dabb;--pri:#4a5d23;--acc:#b8741a;--soft:#e6ebd0;--warn:#a63a22;--ok:#2e7a3f;--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg fill='none' stroke='%234a5d23' stroke-opacity='.09' stroke-width='1.2'%3E%3Cpath d='M10 10h40v40H10zM30 1.7L58.3 30 30 58.3 1.7 30z'/%3E%3Ccircle cx='30' cy='30' r='6'/%3E%3C/g%3E%3C/svg%3E")}
+:root[data-t=contraste]{--bg:#000;--panel:#000;--ink:#fff;--mut:#eee;--line:#fff;--pri:#ffe14d;--on:#000;--acc:#ffe14d;--soft:#1a1a1a;--warn:#ff8a75;--ok:#7dffb0;--pat:none}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg) var(--pat);color:var(--ink);font:400 calc(var(--fs)*1px)/1.65 var(--sans);min-height:100vh}
+[dir=rtl] body{font-family:var(--sans)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:4px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:3px double var(--acc);z-index:50}
+.w{max-width:880px;margin:0 auto;padding:0 20px}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px;flex-wrap:wrap}
+.logo{font:700 1.7em var(--ser);color:var(--pri)}.logo i{font-style:normal;color:var(--acc);margin-inline-start:10px;font-size:.85em}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav button,.ic{font:600 .9em var(--sans);background:none;border:0;padding:9px 15px;border-radius:999px;color:var(--mut);cursor:pointer}
+nav button[aria-selected=true]{background:var(--pri);color:var(--on)}
+.ic{border:2px solid var(--line);color:var(--ink);padding:7px 13px}
+main{padding:30px 0 70px}
+h1{font:700 clamp(30px,5vw,42px)/1.1 var(--ser);color:var(--pri);margin:0 0 6px}
+h2{font:700 1.4em var(--ser);color:var(--pri);margin:26px 0 8px}
+p.s{color:var(--mut);margin:0 0 22px;max-width:60ch}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:22px;margin-bottom:16px}
+.card.t{border-top:5px solid var(--acc)}
+label{display:block;font-weight:700;font-size:.88em;margin:15px 0 6px}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 13px}
+input[type=checkbox],input[type=range]{width:auto;accent-color:var(--pri)}
+input[type=range]{width:100%}
+textarea{min-height:150px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.btn{font:700 .95em var(--sans);border-radius:999px 999px 8px 8px;padding:11px 24px;border:2px solid var(--pri);cursor:pointer;background:var(--pri);color:var(--on)}
+.btn.g{background:none;color:var(--pri);border-radius:999px}
+.btn:disabled{opacity:.5;cursor:default}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chip{font:600 .85em var(--sans);border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 16px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#1b1200}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw .chip{display:flex;gap:8px;align-items:center}.sw i{width:16px;height:16px;border-radius:50%;border:2px solid var(--ink)}
+#set{position:absolute;inset-inline-end:20px;top:100%;width:min(340px,calc(100vw - 40px));margin-top:8px;box-shadow:0 14px 40px rgba(0,0,0,.25)}
+.agents{display:grid;gap:8px;margin:18px 0}
+.ag{display:flex;gap:12px;align-items:center;padding:12px 16px;border:2px solid var(--line);border-radius:14px;background:var(--panel);color:var(--mut)}
+.ag i{width:12px;height:12px;border-radius:50%;background:var(--line);flex:none}
+.ag.run{color:var(--ink);border-color:var(--acc)}.ag.run i{background:var(--acc);animation:p 1s infinite}.ag.ok{color:var(--ink)}.ag.ok i{background:var(--ok)}
+@keyframes p{50%{opacity:.3}}@media (prefers-reduced-motion:reduce){.ag.run i{animation:none}}
+.flag{border-inline-start:5px solid var(--warn);background:var(--soft);padding:10px 14px;border-radius:10px;margin:8px 0;font-size:.92em}
+.flag.good{border-color:var(--ok)}
+.err{color:var(--warn);font-weight:700;margin-top:12px}
+.step{display:grid;grid-template-columns:42px 1fr;gap:12px;margin:12px 0;align-items:start}
+.step b.n{width:38px;height:38px;border-radius:50%;background:var(--pri);color:var(--on);display:grid;place-items:center;font-weight:700}
+.step.done b.n{background:var(--ok)}.step.done .tx{opacity:.55;text-decoration:line-through}
+.step input{width:22px;height:22px;margin-top:8px;display:none}
+.tm .step input{display:block}.tm .step{grid-template-columns:42px 1fr 26px}
+.tag{display:inline-block;background:var(--soft);color:var(--pri);border:1px solid var(--line);border-radius:8px;padding:2px 12px;font-size:.82em;font-weight:700;margin:0 6px 6px 0}
+.list{display:grid;gap:12px}
+.gi{cursor:pointer;text-align:start;width:100%;font:inherit;color:inherit;border-top:5px solid var(--acc)}
+.gi h3{margin:0 0 4px;font:700 1.25em var(--ser);color:var(--pri)}.gi p{margin:0;color:var(--mut);font-size:.92em}
+.hide{display:none}
+details{margin-top:12px}summary{cursor:pointer;font-weight:700;color:var(--pri)}
+pre{white-space:pre-wrap;font:inherit;background:var(--soft);padding:12px;border-radius:12px}
+.bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;border:1px solid var(--line)}.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+small.m{color:var(--mut)}.ans{white-space:pre-wrap}
+</style>
+</head>
+<body>
+<header><div class="w"><span class="logo">ECHO<i lang="ar" dir="rtl">صدى</i></span>
+<nav role="tablist"><button role="tab" data-v="cap" data-i="cap" aria-selected="true"></button><button role="tab" data-v="lib" data-i="lib" aria-selected="false"></button><button role="tab" data-v="ask" data-i="ask" aria-selected="false"></button></nav>
+<button class="ic" id="sb" aria-expanded="false" aria-controls="set"><span aria-hidden="true">⚙</span> <span data-i="set"></span></button>
+</div>
+<div class="w" style="position:relative"><div id="set" class="card t hide">
+<label data-i="th" style="margin-top:0"></label><div class="sw" id="sw"></div>
+<label for="fs" data-i="sz"></label><input type="range" id="fs" min="15" max="23" step="1">
+<label>Langue · اللغة</label><div class="sw"><button class="chip" id="lf">Français</button><button class="chip" id="la" lang="ar">العربية</button></div></div></div></header>
+
+<main class="w">
+<div class="card t hide" id="wel"><h2 style="margin-top:0" data-i="wh"></h2><p data-i="wp" style="margin:0"></p><div class="row"><button class="btn" id="wb" data-i="wb"></button></div></div>
+
+<section id="cap">
+<h1 data-i="ch"></h1><p class="s" data-i="cs"></p>
+<div class="card">
+<label for="raw" data-i="raw"></label><textarea id="raw" data-p="ph"></textarea>
+<label for="cat" data-i="cat"></label><select id="cat"></select>
+<div class="row"><button class="btn g" id="mic" hidden data-i="mic"></button><button class="btn g" id="demo" data-i="demo"></button><button class="btn" id="go" data-i="go"></button></div>
+<small class="m" data-i="hint"></small><div id="err" class="err" role="alert"></div></div>
+<div class="agents hide" id="ags"><div class="ag" id="a1"><i></i><span data-i="a1"></span></div><div class="ag" id="a2"><i></i><span data-i="a2"></span></div><div class="ag" id="a3"><i></i><span data-i="a3"></span></div></div>
+<div id="review"></div>
+</section>
+
+<section id="lib" class="hide"><h1 data-i="lh"></h1><p class="s" data-i="ls"></p>
+<input id="sr" data-p="sr"><div class="chips" id="chips"></div><div class="list" id="list"></div><div id="detail"></div></section>
+
+<section id="ask" class="hide"><h1 data-i="ah"></h1><p class="s" data-i="as"></p>
+<div class="card"><label for="q" data-i="q"></label><input id="q" data-p="qp"><div class="row"><button class="btn" id="askgo" data-i="qg"></button></div><div id="aerr" class="err" role="alert"></div><div id="ares" class="ans" aria-live="polite"></div></div></section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const T={fr:{cap:"Capturer",lib:"Archive",ask:"Questions",set:"Apparence",th:"Thème",sz:"Taille du texte",wh:"Bienvenue dans ECHO",wp:"Racontez un savoir-faire : ECHO le transforme en guide que vous relisez, validez, conservez et partagez.",wb:"Commencer",
+ch:"Capturer un savoir-faire",cs:"Racontez avec vos mots, en français, en arabe ou en dialecte tunisien.",raw:"Votre récit",ph:"Ex. : Pour le couscous, je commence par…",cat:"Catégorie",mic:"Dicter",demo:"Exemple du couscous",go:"Créer le guide",hint:"Pour une vidéo ou un audio, dictez ou collez la transcription.",
+a1:"Collecteur : analyse du récit",a2:"Organisateur : construction du guide",a3:"Vérificateur : contrôle et archives",rep:"Rapport du vérificateur",good:"Le guide est cohérent avec votre récit.",miss:"À préciser avant validation",dup:"Guides proches déjà archivés",val:"Validation humaine : relisez et corrigez",
+ft:"Titre",fr:"Résumé",fh:"Histoire",fm:"Ingrédients et matériaux (nom : quantité, un par ligne)",fo:"Outils (un par ligne)",fs:"Étapes (titre : détail, une par ligne)",fc:"Conseils (un par ligne)",fa:"Auteur à créditer",fl:"Conditions de partage",
+l1:"Partage libre avec mention de l’auteur",l2:"Consultation seulement",l3:"Famille et communauté uniquement",ck:"Je suis le détenteur de ce savoir-faire (ou j’ai son accord) et j’autorise sa conservation.",sv:"Valider et enregistrer",
+e1:"Racontez votre savoir-faire en quelques phrases au moins.",e2:"Indiquez l’auteur et confirmez son consentement.",e3:"L’IA n’est pas disponible ici. Ouvrez la page dans Claude et autorisez-la.",e4:"Autorisation refusée : ECHO a besoin de l’IA.",e5:"Une erreur est survenue. Réessayez.",
+lh:"Archive des savoir-faire",ls:"Les guides validés par leurs détenteurs.",sr:"Rechercher…",all:"Tout",none:"Aucun guide pour l’instant. Capturez votre premier savoir-faire.",by:"Par",cn:"contribution(s)",
+hs:"Histoire",mt:"Matériaux",tl:"Outils",st:"Étapes",tp:"Conseils",or:"Version originale conservée",dl:"Télécharger",rd:"Écouter",sp:"Arrêter",pm:"Mode pas à pas",pg:"étapes faites",ct:"Contributions des apprenants",nc:"Aucune contribution. La méthode originale reste intacte : ajoutez vos observations.",nm:"Votre nom",ty:"Type",ty1:"Retour d’expérience",ty2:"Amélioration proposée",ty3:"Variante",ms:"Votre message",ad:"Ajouter",
+ah:"Interroger les archives",as:"ECHO cherche dans les guides enregistrés et répond en citant ses sources.",q:"Votre question",qp:"Ex. : Combien de temps cuire la semoule ?",qg:"Chercher",qs:"Recherche…",qe:"L’archive est vide. Créez d’abord un guide.",src:"Sources",
+th1:"Jasmin",th2:"Nuit",th3:"Olivier",th4:"Contraste",c:["Cuisine","Artisanat","Agriculture","Autre"],sp2:"fr-FR"},
+ar:{cap:"تسجيل",lib:"الأرشيف",ask:"أسئلة",set:"المظهر",th:"السمة",sz:"حجم الخط",wh:"مرحبا بك في صدى",wp:"احكِ مهارة تقليدية، وسيحوّلها صدى إلى دليل تراجعه وتعتمده ثم تحفظه وتشاركه.",wb:"ابدأ",
+ch:"تسجيل مهارة",cs:"احكِ بكلماتك: بالفرنسية أو العربية أو الدارجة التونسية.",raw:"حكايتك",ph:"مثال: بالنسبة للكسكسي، أبدأ بـ…",cat:"الفئة",mic:"إملاء",demo:"مثال الكسكسي",go:"أنشئ الدليل",hint:"للفيديو أو الصوت، أملِ النص أو الصق التفريغ.",
+a1:"الجامع: تحليل الحكاية",a2:"المنظِّم: بناء الدليل",a3:"المدقِّق: مراجعة والأرشيف",rep:"تقرير المدقّق",good:"الدليل متوافق مع حكايتك.",miss:"يجب توضيحه قبل الاعتماد",dup:"أدلة مشابهة في الأرشيف",val:"المراجعة البشرية: راجع وصحّح",
+ft:"العنوان",fr:"ملخص",fh:"القصة",fm:"المكوّنات والمواد (الاسم : الكمية، في كل سطر)",fo:"الأدوات (في كل سطر)",fs:"المراحل (العنوان : التفصيل، في كل سطر)",fc:"نصائح (في كل سطر)",fa:"صاحب المهارة (للتنويه)",fl:"شروط المشاركة",
+l1:"مشاركة حرة مع ذكر الاسم",l2:"للاطلاع فقط",l3:"للعائلة والمجتمع فقط",ck:"أنا صاحب هذه المهارة (أو لدي موافقته) وأسمح بحفظها.",sv:"اعتماد وحفظ",
+e1:"احكِ مهارتك في بضع جمل على الأقل.",e2:"اذكر الصاحب وأكّد موافقته.",e3:"الذكاء الاصطناعي غير متاح هنا. افتح الصفحة في Claude واسمح به.",e4:"تم رفض الإذن: صدى يحتاج إلى الذكاء الاصطناعي.",e5:"حدث خطأ. أعد المحاولة.",
+lh:"أرشيف المهارات",ls:"الأدلة التي اعتمدها أصحابها.",sr:"بحث…",all:"الكل",none:"لا توجد أدلة بعد. سجّل أول مهارة.",by:"بواسطة",cn:"مساهمة",
+hs:"القصة",mt:"المواد",tl:"الأدوات",st:"المراحل",tp:"نصائح",or:"النسخة الأصلية محفوظة",dl:"تحميل",rd:"استماع",sp:"إيقاف",pm:"وضع خطوة بخطوة",pg:"مراحل منجزة",ct:"مساهمات المتعلمين",nc:"لا توجد مساهمات. الطريقة الأصلية تبقى كما هي: أضف ملاحظاتك.",nm:"اسمك",ty:"النوع",ty1:"تجربة",ty2:"اقتراح تحسين",ty3:"نسخة مختلفة",ms:"رسالتك",ad:"إضافة",
+ah:"اسأل الأرشيف",as:"يبحث صدى في الأدلة المحفوظة ويجيب مع ذكر المصادر.",q:"سؤالك",qp:"مثال: كم تُطهى السميد؟",qg:"بحث",qs:"جارٍ البحث…",qe:"الأرشيف فارغ. أنشئ دليلا أولا.",src:"المصادر",
+th1:"ياسمين",th2:"ليل",th3:"زيتون",th4:"تباين",c:["طبخ","حرف","فلاحة","أخرى"],sp2:"ar-SA"}};
+const TH=[["jasmin","#fdfcf8","th1"],["nuit","#0b1b33","th2"],["olive","#4a5d23","th3"],["contraste","#000000","th4"]];
+let P={t:null,fs:17,l:"fr",seen:0};try{Object.assign(P,JSON.parse(localStorage.getItem("echo-p")||"{}"))}catch(e){}
+if(!P.t)P.t=matchMedia("(prefers-color-scheme:dark)").matches?"nuit":"jasmin";
+const t=k=>T[P.l][k],sv=()=>{try{localStorage.setItem("echo-p",JSON.stringify(P))}catch(e){}};
+let guides=[];try{guides=JSON.parse(localStorage.getItem("echo-guides")||"[]")}catch(e){}
+const persist=()=>{try{localStorage.setItem("echo-guides",JSON.stringify(guides))}catch(e){}};
+let sample=null,dict=null,dl=null,draft=null,open=null,cf=-1,view="cap";
+(async()=>{try{sample=await claude.use("sample")}catch(e){}try{dict=await claude.use("dictation")}catch(e){}try{dl=await claude.use("downloads")}catch(e){}if(dict)$("#mic").hidden=false})();
+function apply(){
+ const d=document.documentElement;d.dataset.t=P.t;d.lang=P.l;d.dir=P.l==="ar"?"rtl":"ltr";d.style.setProperty("--fs",P.fs);$("#fs").value=P.fs;
+ document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));document.querySelectorAll("[data-p]").forEach(e=>e.placeholder=t(e.dataset.p));
+ $("#sw").innerHTML=TH.map(x=>`<button class="chip" data-th="${x[0]}" aria-pressed="${P.t===x[0]}"><i style="background:${x[1]}"></i>${esc(t(x[2]))}</button>`).join("");
+ $("#sw").querySelectorAll("button").forEach(b=>b.onclick=()=>{P.t=b.dataset.th;sv();apply()});
+ $("#lf").setAttribute("aria-pressed",P.l==="fr");$("#la").setAttribute("aria-pressed",P.l==="ar");
+ $("#cat").innerHTML=t("c").map((c,i)=>`<option value="${i}">${esc(c)}</option>`).join("");
+ $("#wel").classList.toggle("hide",!!P.seen||view!=="cap");
+ if(view==="lib"){renderList();renderDetail()}if(draft)renderReview();
+}
+$("#sb").onclick=()=>{const h=$("#set").classList.toggle("hide");$("#sb").setAttribute("aria-expanded",!h)};
+$("#fs").oninput=e=>{P.fs=+e.target.value;sv();document.documentElement.style.setProperty("--fs",P.fs)};
+$("#lf").onclick=()=>{P.l="fr";sv();apply()};$("#la").onclick=()=>{P.l="ar";sv();apply()};
+$("#wb").onclick=()=>{P.seen=1;sv();$("#wel").classList.add("hide")};
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>show(b.dataset.v));
+function show(v){view=v;document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));["cap","lib","ask"].forEach(i=>$("#"+i).classList.toggle("hide",i!==v));$("#wel").classList.toggle("hide",!!P.seen||v!=="cap");if(v==="lib"){renderList();renderDetail()}}
+const EX="Alors pour le couscous de ma mère, on commence la veille. Je prends un kilo de semoule moyenne, je la mouille avec de l’eau salée, un verre à peu près, et je la roule avec les mains pour qu’elle ne fasse pas de grumeaux. Je la passe à la vapeur dans le keskes, au-dessus de la marmite où cuit la sauce, environ vingt minutes. Après je la sors, je l’arrose encore d’un peu d’eau, je l’aère avec les doigts et je la remets une deuxième fois. Pour la sauce : de l’huile d’olive, un oignon, de la harissa, du concentré de tomate, de la viande d’agneau, des pois chiches trempés, des carottes, des courgettes et du potiron. Tout cuit une bonne heure et demie. Le secret de ma mère : toujours ajouter une cuillère de smen à la fin, ça donne le goût d’autrefois. On sert le vendredi, en famille, dans le grand plat en terre.";
+$("#demo").onclick=()=>{$("#raw").value=EX;$("#cat").value="0"};
+$("#mic").onclick=async()=>{try{dict.onFinal(({text})=>{$("#raw").value=($("#raw").value+" "+text).trim()});await dict.start()}catch(e){}};
+const arr=a=>Array.isArray(a)?a:[],ag=(n,s)=>{$("#a"+n).className="ag "+s};
+const need=()=>{if(!sample)throw new Error(t("e3"))};
+const msg=e=>e&&e.code==="not_granted"?t("e4"):(e&&e.message)||t("e5");
+function related(text,skip){const w=[...new Set(text.toLowerCase().match(/[\p{L}]{4,}/gu)||[])];return guides.filter(g=>g.id!==skip).map(g=>{const s=JSON.stringify(g).toLowerCase();return{g,n:w.reduce((a,x)=>a+(s.includes(x)?1:0),0)}}).filter(x=>x.n>0).sort((a,b)=>b.n-a.n).slice(0,3).map(x=>x.g)}
+$("#go").onclick=async()=>{
+ const raw=$("#raw").value.trim();$("#err").textContent="";$("#review").innerHTML="";draft=null;
+ if(raw.length<40){$("#err").textContent=t("e1");return}
+ try{need()}catch(e){$("#err").textContent=e.message;return}
+ $("#go").disabled=true;$("#ags").classList.remove("hide");[1,2,3].forEach(i=>ag(i,""));
+ try{
+  ag(1,"run");
+  const facts=await sample.json(`Tu es l’agent COLLECTEUR d’ECHO. Extrais fidèlement d’un récit oral (français, arabe ou dialecte tunisien) tous les faits utiles, sans rien inventer. Réponds uniquement en JSON : {"titre":"","faits":[""],"materiaux":[{"nom":"","quantite":""}],"outils":[""],"etapes_brutes":[""],"conseils":[""],"histoire":""}.\n\nRécit :\n${raw}`,{modelTier:"quick"});
+  ag(1,"ok");ag(2,"run");
+  const guide=await sample.json(`Tu es l’agent ORGANISATEUR d’ECHO. À partir de ces faits, écris un guide pas à pas clair, dans la langue du récit, fidèle à la méthode de la personne : aucune étape ni quantité inventée, garde ses secrets. Réponds uniquement en JSON : {"titre":"","resume":"une phrase","histoire":"","materiaux":[{"nom":"","quantite":""}],"outils":[""],"etapes":[{"titre":"","detail":""}],"conseils":[""]}.\n\nFaits :\n${JSON.stringify(facts)}`);
+  ag(2,"ok");ag(3,"run");
+  const rel=related(raw+" "+(guide.titre||""));
+  const verif=await sample.json(`Tu es l’agent VÉRIFICATEUR d’ECHO. Compare le guide au récit. Signale les écarts (ajouts ou déformations) et les informations manquantes ou floues à demander au contributeur, dans la langue du récit. Archives proches (doublons éventuels) : ${JSON.stringify(rel.map(g=>g.titre))}. Réponds uniquement en JSON : {"coherent":true,"ecarts":[""],"manquants":[""],"doublons":[""]}.\n\nRécit :\n${raw}\n\nGuide :\n${JSON.stringify(guide)}`,{modelTier:"quick"});
+  ag(3,"ok");draft={guide,verif,raw,cat:+$("#cat").value};renderReview();$("#review").scrollIntoView({behavior:"smooth"});
+ }catch(e){$("#err").textContent=msg(e);[1,2,3].forEach(i=>{if($("#a"+i).classList.contains("run"))ag(i,"")})}
+ $("#go").disabled=false;
+};
+function renderReview(){
+ const{guide:g,verif:v}=draft,L=a=>arr(a).map(x=>`<div class="flag">${esc(x)}</div>`).join("");
+ $("#review").innerHTML=`<div class="card"><h2 style="margin-top:0">${t("rep")}</h2>${v.coherent&&!arr(v.ecarts).length?`<div class="flag good">${t("good")}</div>`:L(v.ecarts)}${arr(v.manquants).length?`<h2>${t("miss")}</h2>`+L(v.manquants):""}${arr(v.doublons).length?`<h2>${t("dup")}</h2>`+L(v.doublons):""}</div>
+ <div class="card t"><h2 style="margin-top:0">${t("val")}</h2>
+ <label for="e-t">${t("ft")}</label><input id="e-t" value="${esc(g.titre)}"><label for="e-r">${t("fr")}</label><input id="e-r" value="${esc(g.resume)}">
+ <label for="e-h">${t("fh")}</label><textarea id="e-h" style="min-height:70px">${esc(g.histoire)}</textarea>
+ <label for="e-m">${t("fm")}</label><textarea id="e-m">${esc(arr(g.materiaux).map(m=>m.nom+(m.quantite?" : "+m.quantite:"")).join("\n"))}</textarea>
+ <label for="e-o">${t("fo")}</label><textarea id="e-o" style="min-height:70px">${esc(arr(g.outils).join("\n"))}</textarea>
+ <label for="e-s">${t("fs")}</label><textarea id="e-s" style="min-height:200px">${esc(arr(g.etapes).map(s=>s.titre+" : "+s.detail).join("\n"))}</textarea>
+ <label for="e-c">${t("fc")}</label><textarea id="e-c" style="min-height:70px">${esc(arr(g.conseils).join("\n"))}</textarea>
+ <label for="e-a">${t("fa")}</label><input id="e-a"><label for="e-l">${t("fl")}</label><select id="e-l"><option>${t("l1")}</option><option>${t("l2")}</option><option>${t("l3")}</option></select>
+ <label style="display:flex;gap:10px;font-weight:400"><input type="checkbox" id="e-k"> <span>${t("ck")}</span></label>
+ <div class="row"><button class="btn" id="pub">${t("sv")}</button></div><div id="perr" class="err" role="alert"></div></div>`;
+ $("#pub").onclick=publish;
+}
+const lines=id=>$(id).value.split("\n").map(x=>x.trim()).filter(Boolean),sp=s=>{const i=s.indexOf(":");return i<0?[s,""]:[s.slice(0,i).trim(),s.slice(i+1).trim()]};
+function publish(){
+ if(!$("#e-k").checked||!$("#e-a").value.trim()){$("#perr").textContent=t("e2");return}
+ const g={id:"g"+Date.now(),cat:draft.cat,titre:$("#e-t").value.trim()||"—",resume:$("#e-r").value.trim(),histoire:$("#e-h").value.trim(),
+ materiaux:lines("#e-m").map(l=>{const[a,b]=sp(l);return{nom:a,quantite:b}}),outils:lines("#e-o"),etapes:lines("#e-s").map(l=>{const[a,b]=sp(l);return{titre:a,detail:b}}),conseils:lines("#e-c"),
+ auteur:$("#e-a").value.trim(),conditions:$("#e-l").value,original:draft.raw,date:new Date().toLocaleDateString(P.l==="ar"?"ar-TN":"fr-FR"),contribs:[],done:[]};
+ guides.unshift(g);persist();draft=null;$("#raw").value="";$("#review").innerHTML="";$("#ags").classList.add("hide");open=g.id;show("lib")}
+function renderList(){
+ const q=$("#sr").value.trim().toLowerCase(),l=$("#list");
+ $("#chips").innerHTML=[t("all"),...t("c")].map((c,i)=>`<button class="chip" data-c="${i-1}" aria-pressed="${cf===i-1}">${esc(c)}</button>`).join("");
+ $("#chips").querySelectorAll("button").forEach(b=>b.onclick=()=>{cf=+b.dataset.c;renderList()});
+ const f=guides.filter(g=>(cf<0||g.cat===cf)&&(!q||JSON.stringify(g).toLowerCase().includes(q)));
+ l.innerHTML=f.length?f.map(g=>`<button class="card gi" data-id="${esc(g.id)}"><span class="tag">${esc(t("c")[g.cat]||"")}</span><h3>${esc(g.titre)}</h3><p>${esc(g.resume)}</p><small class="m">${t("by")} ${esc(g.auteur)} · ${esc(g.date)} · ${g.contribs.length} ${t("cn")}</small></button>`).join(""):`<div class="card">${t("none")}</div>`;
+ l.querySelectorAll(".gi").forEach(b=>b.onclick=()=>{open=b.dataset.id;renderDetail()});
+}
+$("#sr").oninput=renderList;
+const mdOf=g=>`# ${g.titre}\n\n${g.resume}\n\n${t("by")} ${g.auteur} (${g.conditions})\n\n## ${t("mt")}\n${g.materiaux.map(m=>"- "+m.nom+(m.quantite?" : "+m.quantite:"")).join("\n")}\n\n## ${t("tl")}\n${g.outils.map(o=>"- "+o).join("\n")}\n\n## ${t("st")}\n${g.etapes.map((s,i)=>(i+1)+". **"+s.titre+"** "+s.detail).join("\n")}\n\n## ${t("tp")}\n${g.conseils.map(c=>"- "+c).join("\n")}\n\n## ${t("or")}\n${g.original}\n`;
+let pm=false;
+function renderDetail(){
+ const g=guides.find(x=>x.id===open),d=$("#detail");if(!g){d.innerHTML="";return}
+ const n=g.etapes.length,dn=g.done.filter(Boolean).length;
+ d.innerHTML=`<div class="card t${pm?" tm":""}"><h1 style="font-size:34px">${esc(g.titre)}</h1><p class="s" style="margin-bottom:8px">${esc(g.resume)}</p>
+ <span class="tag">${t("by")} ${esc(g.auteur)}</span><span class="tag">${esc(g.conditions)}</span>
+ <div class="row"><button class="btn g" id="rd">🔊 ${t("rd")}</button><button class="btn g" id="pmb" aria-pressed="${pm}">${t("pm")}</button><button class="btn g" id="dlb">${t("dl")}</button></div>
+ ${g.histoire?`<h2>${t("hs")}</h2><p>${esc(g.histoire)}</p>`:""}
+ <h2>${t("mt")}</h2>${g.materiaux.map(m=>`<span class="tag">${esc(m.nom)}${m.quantite?" : "+esc(m.quantite):""}</span>`).join("")}
+ ${g.outils.length?`<h2>${t("tl")}</h2>`+g.outils.map(o=>`<span class="tag">${esc(o)}</span>`).join(""):""}
+ <h2>${t("st")}</h2>${pm?`<div class="bar" role="progressbar" aria-valuenow="${dn}" aria-valuemax="${n}"><i style="width:${n?dn/n*100:0}%"></i></div><small class="m">${dn}/${n} ${t("pg")}</small>`:""}
+ ${g.etapes.map((s,i)=>`<div class="step${g.done[i]?" done":""}"><b class="n">${i+1}</b><div class="tx"><b>${esc(s.titre)}</b><br>${esc(s.detail)}</div><input type="checkbox" data-s="${i}" ${g.done[i]?"checked":""} aria-label="${i+1}"></div>`).join("")}
+ ${g.conseils.length?`<h2>${t("tp")}</h2>`+g.conseils.map(c=>`<div class="flag good">${esc(c)}</div>`).join(""):""}
+ <details><summary>${t("or")}</summary><pre>${esc(g.original)}</pre></details></div>
+ <div class="card"><h2 style="margin-top:0">${t("ct")}</h2>${g.contribs.map(c=>`<div class="flag good"><b>${esc(c.type)}</b> · ${esc(c.nom)} : ${esc(c.texte)}</div>`).join("")||`<p class="s">${t("nc")}</p>`}
+ <label for="c-n">${t("nm")}</label><input id="c-n"><label for="c-ty">${t("ty")}</label><select id="c-ty"><option>${t("ty1")}</option><option>${t("ty2")}</option><option>${t("ty3")}</option></select>
+ <label for="c-x">${t("ms")}</label><textarea id="c-x" style="min-height:80px"></textarea><div class="row"><button class="btn" id="cb">${t("ad")}</button></div></div>`;
+ d.querySelectorAll("[data-s]").forEach(c=>c.onchange=()=>{g.done[+c.dataset.s]=c.checked;persist();renderDetail()});
+ $("#pmb").onclick=()=>{pm=!pm;renderDetail()};
+ $("#cb").onclick=()=>{const x=$("#c-x").value.trim();if(!x)return;g.contribs.push({nom:$("#c-n").value.trim()||"—",type:$("#c-ty").value,texte:x});persist();renderDetail();renderList()};
+ $("#dlb").onclick=async()=>{try{if(dl)await dl.save({filename:"guide-echo.md",data:mdOf(g)})}catch(e){}};
+ $("#rd").onclick=()=>{const s=window.speechSynthesis;if(!s)return;if(s.speaking){s.cancel();$("#rd").textContent="🔊 "+t("rd");return}
+  const u=new SpeechSynthesisUtterance([g.titre,g.resume,...g.etapes.map((x,i)=>(i+1)+". "+x.titre+". "+x.detail),...g.conseils].join(". "));u.lang=t("sp2");u.onend=()=>{$("#rd").textContent="🔊 "+t("rd")};s.speak(u);$("#rd").textContent="⏹ "+t("sp")};
+}
+$("#askgo").onclick=async()=>{
+ const q=$("#q").value.trim(),out=$("#ares"),er=$("#aerr");er.textContent="";out.textContent="";if(!q)return;
+ if(!guides.length){er.textContent=t("qe");return}
+ try{need();let src=related(q,"");if(!src.length)src=guides.slice(0,3);out.textContent=t("qs");
+  const r=await sample(`Tu es l’assistant d’ECHO. Réponds à la question en t’appuyant UNIQUEMENT sur les guides ci-dessous, dans la langue de la question. Cite le titre du guide et son auteur. Si l’information n’y figure pas, dis-le clairement.\n\nGuides :\n${JSON.stringify(src.map(g=>({titre:g.titre,auteur:g.auteur,resume:g.resume,materiaux:g.materiaux,etapes:g.etapes,conseils:g.conseils,histoire:g.histoire})))}\n\nQuestion : ${q}`,{modelTier:"quick",cache:false,onText:({text})=>{out.textContent=text}});
+  out.textContent=r.text;const s=document.createElement("p");s.innerHTML=`<small class="m">${t("src")} : ${src.map(g=>esc(g.titre)+" ("+esc(g.auteur)+")").join(", ")}</small>`;out.appendChild(s);
+ }catch(e){out.textContent="";er.textContent=msg(e)}
+};
+apply();
+</script>
+</body>
+</html>
